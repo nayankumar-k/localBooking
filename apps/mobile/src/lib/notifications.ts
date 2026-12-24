@@ -4,15 +4,22 @@ import type { PlannedNotificationJob } from '@nearslot/shared';
 
 export const REMINDER_CHANNEL_ID = 'reminders_urgent';
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldPlaySound: true,
-    shouldSetBadge: true,
-  }),
-});
+if (Platform.OS !== 'web') {
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({
+      shouldShowAlert: true,
+      shouldPlaySound: true,
+      shouldSetBadge: true,
+    }),
+  });
+}
 
 export async function configureNotificationsAsync(): Promise<string | null> {
+  if (Platform.OS === 'web') {
+    // Web/PWA builds use browser notifications or server Web Push instead of native offline alarms.
+    return null;
+  }
+
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(REMINDER_CHANNEL_ID, {
       name: 'Appointment Reminders',
@@ -48,6 +55,8 @@ export async function scheduleLocalBackupAlarms(
   jobs: PlannedNotificationJob[],
   roleFilter: 'CUSTOMER' | 'PROVIDER',
 ): Promise<string[]> {
+  if (Platform.OS === 'web') return [];
+
   const scheduledIds: string[] = [];
   const now = Date.now();
 
@@ -84,6 +93,8 @@ export async function scheduleLocalBackupAlarms(
 }
 
 export async function cancelLocalAlarms(notificationIds: string[]): Promise<void> {
+  if (Platform.OS === 'web' || notificationIds.length === 0) return;
+
   await Promise.all(
     notificationIds.map((id) => Notifications.cancelScheduledNotificationAsync(id).catch(() => {})),
   );

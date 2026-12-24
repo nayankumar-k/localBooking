@@ -34,7 +34,28 @@ npm run mobile
 ```
 Scan the QR code with **Expo Go** on Android/iOS (or press `a` for Android emulator).
 
-### 3. Connect Your Free Supabase Backend (Optional)
+### 3. Deploy Web / PWA to Vercel via GitHub Actions (\$0)
+The repo includes [vercel.json](vercel.json) and [.github/workflows/vercel-deploy.yml](.github/workflows/vercel-deploy.yml), which runs `npm test` on every PR/push and automatically deploys **Preview** builds (PRs) and **Production** builds (`main`).
+
+1. Push this repo to **GitHub**.
+2. Run once locally to link your project and read your IDs:
+   ```bash
+   npx vercel link
+   ```
+   Open the generated `.vercel/project.json` (git-ignored) and copy `orgId` and `projectId`.
+3. Create a Vercel token at [vercel.com/account/tokens](https://vercel.com/account/tokens).
+4. In your GitHub repo go to **Settings → Secrets and variables → Actions** and add:
+   - `VERCEL_TOKEN` *(required)*
+   - `VERCEL_ORG_ID` *(required — `orgId` from `.vercel/project.json`)*
+   - `VERCEL_PROJECT_ID` *(required — `projectId` from `.vercel/project.json`)*
+   - `EXPO_PUBLIC_SUPABASE_URL` *(optional — blank keeps demo mode)*
+   - `EXPO_PUBLIC_SUPABASE_ANON_KEY` *(optional — blank keeps demo mode)*
+5. Push to `main` (or trigger **Actions → Test & Deploy to Vercel → Run workflow**).
+
+> **Tip:** To avoid duplicate deploys when using GitHub Actions, turn off automatic Git deployments in **Vercel → Project Settings → Git**.
+> **Preview web build locally:** `npm install && npm run web` (or `npm run build:web`).
+
+### 4. Connect Your Free Supabase Backend (Optional)
 Follow [supabase/README.md](supabase/README.md) (~5 minutes, no credit card required).
 
 ## Edge Cases Covered

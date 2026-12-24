@@ -23,6 +23,14 @@
         "VIBRATE"
       ]
     },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "NearSlot",
+      "shortName": "NearSlot",
+      "themeColor": "#14534B",
+      "backgroundColor": "#FAF9F6"
+    },
     "plugins": [
       "expo-router",
       [
