@@ -1,0 +1,19 @@
+{
+  "name": "nearslot-local-booking",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-infra-cost mobile-first hyperlocal appointment booking platform (barbers, doctors, and local pros).",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "node --test packages/shared/src/slotEngine.test.ts",
+    "test:watch": "node --test --watch packages/shared/src/slotEngine.test.ts",
+    "mobile": "npm --workspace @nearslot/mobile run start"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

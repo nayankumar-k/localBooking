@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "NearSlot",
+    "slug": "nearslot-local-booking",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "nearslot",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.nearslot.booking",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Find nearby barbers, doctors, and local services within your chosen range."
+      }
+    },
+    "android": {
+      "package": "app.nearslot.booking",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "POST_NOTIFICATIONS",
+        "VIBRATE"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "color": "#14534B",
+          "defaultChannel": "reminders_urgent"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Find nearby barbers, doctors, and local services within your chosen range."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
